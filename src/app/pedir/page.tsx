@@ -145,12 +145,22 @@ export default async function PedirPage() {
 
     // --- BEBIDAS BIEN FRÍAS ---
     {
-      id: findId("vaso") || "prod-mora",
+      id: findId("mora") || "prod-mora",
       nombre: "Jugo Natural de Mora",
       descripcion: "Frescura pura (¡fruta natural seleccionada!). El acompañante perfecto para tu cena.",
       precio_usd: 2.5,
       categoria_id: "cat-bebidas",
       icono: "🍇",
+      activo: true,
+      creado_el: new Date().toISOString(),
+    },
+    {
+      id: findId("vaso") || "prod-vaso-refresco",
+      nombre: "Vaso de Refresco",
+      descripcion: "Vaso de refresco bien frío con hielo para acompañar tu arepa.",
+      precio_usd: 0.5,
+      categoria_id: "cat-bebidas",
+      icono: "🥤",
       activo: true,
       creado_el: new Date().toISOString(),
     },
