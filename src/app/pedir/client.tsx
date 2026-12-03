@@ -1910,16 +1910,15 @@ export default function MenuClienteView({
                             <div
                               role="listbox"
                               style={{
-                                position: "absolute",
-                                top: "calc(100% + 6px)",
-                                left: 0,
-                                right: 0,
-                                zIndex: 50,
+                                marginTop: 6,
+                                width: "100%",
+                                maxHeight: "42vh",
+                                overflowY: "auto",
+                                WebkitOverflowScrolling: "touch",
                                 borderRadius: 12,
                                 border: "1.5px solid var(--primary, #f59e0b)",
-                                background: "var(--surface)",
+                                background: "var(--bg-elevated, #1c1917)",
                                 boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
-                                overflow: "hidden",
                               }}
                             >
                               {opcionesPago.map((op) => {

@@ -112,7 +112,16 @@ export default function ModalSeleccionarZonaDelivery({
         </div>
 
         {/* Lista de Zonas / Niveles */}
-        <div className="combo-flavors-list" style={{ maxHeight: "55vh" }}>
+        <div
+          className="combo-flavors-list"
+          style={{
+            maxHeight: "52vh",
+            overflowY: "auto",
+            WebkitOverflowScrolling: "touch",
+            overscrollBehavior: "contain",
+            paddingRight: 4,
+          }}
+        >
           {zonasFiltradas.length === 0 ? (
             <div style={{ textAlign: "center", padding: "28px 16px", color: "var(--text-muted)" }}>
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ margin: "0 auto 8px auto", display: "block" }} aria-hidden="true">
