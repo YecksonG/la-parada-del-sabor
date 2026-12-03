@@ -191,12 +191,12 @@ export default async function PedirPage() {
 
   const extras = extRes.data || [];
 
-  // Zonas de Delivery de San Diego / Valencia (Base en Pie de Monte Chale, La Cumaca)
+  // Zonas de Delivery de San Diego / Carabobo (etiquetas cortas, detalle en descripción)
   const zonasDelivery = [
     {
       id: "zona-sandiego",
-      nombre: "San Diego (La Cumaca / Pie de Monte)",
-      descripcion: "Toda la zona de San Diego, La Cumaca, El Remanso, Valle Verde",
+      nombre: "San Diego Norte",
+      descripcion: "La Cumaca, Pueblo de San Diego, Tulipanes, La Esmeralda, El Remanso, Valle Verde",
       precio_usd: 0.0,
       tiempo_estimado_min: 25,
       orden: 1,
@@ -204,8 +204,8 @@ export default async function PedirPage() {
     },
     {
       id: "zona-sandiego-sur",
-      nombre: "San Diego Sur (Los Jarales / El Morro / Metro Plaza)",
-      descripcion: "Los Jarales, El Morro, Metro Plaza",
+      nombre: "San Diego Centro / Sur",
+      descripcion: "El Morro I y II, Los Jarales, C.C. Fin de Siglo, Metro Plaza, Monteserino, Lomas de la Hacienda",
       precio_usd: 1.5,
       tiempo_estimado_min: 30,
       orden: 2,
@@ -213,8 +213,8 @@ export default async function PedirPage() {
     },
     {
       id: "zona-valencia-norte",
-      nombre: "Valencia Norte (Trigaleña, Mañongo, Prebo, El Viñedo)",
-      descripcion: "Trigal, Las Chimeneas, La Viña, El Viñedo, Mañongo",
+      nombre: "Valencia Norte",
+      descripcion: "Prebo, La Viña, El Viñedo, Trigal, Trigaleña, Las Chimeneas, Guaparo",
       precio_usd: 3.0,
       tiempo_estimado_min: 45,
       orden: 3,
@@ -222,11 +222,29 @@ export default async function PedirPage() {
     },
     {
       id: "zona-naguanagua",
-      nombre: "Naguanagua (La Granja / Tazajal / Casco)",
-      descripcion: "La Granja, Tazajal, Casco Central de Naguanagua",
+      nombre: "Naguanagua",
+      descripcion: "Mañongo, La Granja, Tazajal, Palma Real, Casco Central de Naguanagua",
       precio_usd: 3.5,
-      tiempo_estimado_min: 50,
+      tiempo_estimado_min: 45,
       orden: 4,
+      activo: true,
+    },
+    {
+      id: "zona-valencia-centro-sur",
+      nombre: "Valencia Centro / Sur",
+      descripcion: "La Isabelica, Zona Industrial, Av. Bolívar, Santa Rosa, Michelena, San Blas, Los Caobos",
+      precio_usd: 4.0,
+      tiempo_estimado_min: 50,
+      orden: 5,
+      activo: true,
+    },
+    {
+      id: "zona-guacara",
+      nombre: "Guacara / Los Guayos",
+      descripcion: "Casco de Guacara, Ciudad Alianza, Loma Linda, Paraparal, Los Guayos",
+      precio_usd: 4.5,
+      tiempo_estimado_min: 55,
+      orden: 6,
       activo: true,
     },
   ];

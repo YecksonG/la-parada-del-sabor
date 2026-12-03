@@ -1762,7 +1762,7 @@ export default function MenuClienteView({
                         required
                         aria-required="true"
                         rows={2}
-                        placeholder="Ej: Urbanización Pie de Monte Chale / Sector La Cumaca / Casa, edificio o punto de referencia en San Diego..."
+                        placeholder="Ej: San Diego, El Morro 2, Urb. Ejemplo, Casa #..."
                         value={direccionDelivery}
                         onChange={(e) => {
                           setDireccionDelivery(e.target.value);
