@@ -234,6 +234,7 @@ export default function MenuClienteView({
   const [gpsDetalleError, setGpsDetalleError] = useState<string>("");
   const refDireccionInput = useRef<HTMLTextAreaElement | null>(null);
   const [metodoPago, setMetodoPago] = useState("pago_movil");
+  const [dropdownPagoAbierto, setDropdownPagoAbierto] = useState(false);
   const [darVueltoWeb, setDarVueltoWeb] = useState(false);
   const [billeteRecibidoUsdWeb, setBilleteRecibidoUsdWeb] = useState<number | "">("");
   const [metodoVueltoWeb, setMetodoVueltoWeb] = useState<"pago_movil" | "efectivo_bs" | "efectivo_usd">("pago_movil");
@@ -1863,29 +1864,105 @@ export default function MenuClienteView({
               {/* ============================================================ */}
               {pasoCheckout === 3 && (
                 <div className="pedir-checkout-form">
-                  <div className="pedir-form-group" style={{ marginBottom: 12 }}>
-                    <label htmlFor="metodoPagoSelect" className="pedir-form-label-destacado" style={{ marginBottom: 8 }}>
+                  <div className="pedir-form-group" style={{ marginBottom: 12, position: "relative" }}>
+                    <label className="pedir-form-label-destacado" style={{ marginBottom: 8 }}>
                       ¿Cómo deseas pagar? *
                     </label>
-                    <select
-                      id="metodoPagoSelect"
-                      value={metodoPago}
-                      onChange={(e) => {
-                        setMetodoPago(e.target.value);
-                        if (e.target.value !== "efectivo_usd") {
-                          setDarVueltoWeb(false);
-                        }
-                      }}
-                      className="pedir-form-input"
-                      style={{ fontSize: 14, fontWeight: 700, padding: "12px 14px" }}
-                    >
-                      <option value="pago_movil">Pago Móvil (Bolívares)</option>
-                      <option value="efectivo_usd">Efectivo Dólares (al recibir o retirar)</option>
-                      <option value="efectivo_bs">Efectivo Bolívares (al recibir o retirar)</option>
-                      <option value="transferencia">Transferencia Bancaria BFC (Bolívares)</option>
-                      <option value="binance">Binance Pay (USDT)</option>
-                      <option value="zelle">Zelle (Dólares)</option>
-                    </select>
+                    {(() => {
+                      const opcionesPago = [
+                        { value: "pago_movil", label: "Pago Móvil (Bolívares)", icon: "📱" },
+                        { value: "efectivo_usd", label: "Efectivo Dólares (al recibir o retirar)", icon: "💵" },
+                        { value: "efectivo_bs", label: "Efectivo Bolívares (al recibir o retirar)", icon: "🇻🇪" },
+                        { value: "transferencia", label: "Transferencia Bancaria BFC (Bolívares)", icon: "🏦" },
+                        { value: "binance", label: "Binance Pay (USDT)", icon: "🪙" },
+                        { value: "zelle", label: "Zelle (Dólares)", icon: "🇺🇸" },
+                      ];
+                      const actual = opcionesPago.find((o) => o.value === metodoPago) || opcionesPago[0];
+                      return (
+                        <div style={{ position: "relative" }}>
+                          <button
+                            type="button"
+                            onClick={() => setDropdownPagoAbierto((prev) => !prev)}
+                            aria-expanded={dropdownPagoAbierto}
+                            className="pedir-form-input"
+                            style={{
+                              width: "100%",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              fontSize: 14,
+                              fontWeight: 700,
+                              padding: "12px 14px",
+                              cursor: "pointer",
+                              borderColor: dropdownPagoAbierto ? "var(--primary, #f59e0b)" : "var(--border)",
+                              background: "var(--surface)",
+                              color: "var(--text)",
+                              textAlign: "left",
+                            }}
+                          >
+                            <span>{actual.icon} {actual.label}</span>
+                            <span style={{ fontSize: 12, color: "var(--primary, #f59e0b)" }}>
+                              {dropdownPagoAbierto ? "▲" : "▼"}
+                            </span>
+                          </button>
+
+                          {dropdownPagoAbierto && (
+                            <div
+                              role="listbox"
+                              style={{
+                                position: "absolute",
+                                top: "calc(100% + 6px)",
+                                left: 0,
+                                right: 0,
+                                zIndex: 50,
+                                borderRadius: 12,
+                                border: "1.5px solid var(--primary, #f59e0b)",
+                                background: "var(--surface)",
+                                boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
+                                overflow: "hidden",
+                              }}
+                            >
+                              {opcionesPago.map((op) => {
+                                const seleccionado = op.value === metodoPago;
+                                return (
+                                  <button
+                                    key={op.value}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={seleccionado}
+                                    onClick={() => {
+                                      setMetodoPago(op.value);
+                                      if (op.value !== "efectivo_usd") {
+                                        setDarVueltoWeb(false);
+                                      }
+                                      setDropdownPagoAbierto(false);
+                                    }}
+                                    style={{
+                                      width: "100%",
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "space-between",
+                                      padding: "11px 14px",
+                                      fontSize: 13,
+                                      fontWeight: seleccionado ? 800 : 600,
+                                      border: "none",
+                                      borderBottom: "1px solid var(--border)",
+                                      background: seleccionado ? "rgba(245, 158, 11, 0.16)" : "transparent",
+                                      color: seleccionado ? "var(--primary, #f59e0b)" : "var(--text)",
+                                      cursor: "pointer",
+                                      textAlign: "left",
+                                    }}
+                                  >
+                                    <span>{op.icon} {op.label}</span>
+                                    {seleccionado && <span style={{ fontWeight: 900 }}>✓</span>}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Calculadora de Vuelto / Cambio para Efectivo Dólares */}
