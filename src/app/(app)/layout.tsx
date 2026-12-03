@@ -23,15 +23,15 @@ export default async function AppLayout({
 
   const nombre = user.email?.split("@")[0] ?? "operador";
 
-  // Obtener última tasa BCV
+  // Obtener última tasa activa de facturación (priorizando tasa_usd_bs seleccionada en /tasas)
   const { data: tasaReciente } = await supabase
     .from("tasas_cambio")
-    .select("bcv_usd_bs, tasa_usd_bs")
+    .select("tasa_usd_bs, bcv_usd_bs")
     .order("fecha", { ascending: false })
     .limit(1)
     .maybeSingle();
 
-  const bcvTasa = Number(tasaReciente?.bcv_usd_bs || tasaReciente?.tasa_usd_bs) || null;
+  const bcvTasa = Number(tasaReciente?.tasa_usd_bs || tasaReciente?.bcv_usd_bs) || null;
 
   return (
     <div className="app-shell">
