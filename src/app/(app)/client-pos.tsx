@@ -14,7 +14,7 @@ import {
 } from "./pos-actions";
 import { sounds } from "@/lib/sound-effects";
 import { getComboArepasCount, getProductImage, esArepaIndividual } from "@/lib/combo-helper";
-import ModalPersonalizarCombo from "@/components/modal-personalizar-combo";
+// import ModalPersonalizarCombo from "@/components/modal-personalizar-combo";
 import ModalCoccionArepa from "@/components/modal-coccion-arepa";
 import ModalSeleccionarZonaDelivery from "@/components/modal-seleccionar-zona-delivery";
 import {
@@ -2938,17 +2938,7 @@ ${estadoPago}`;
         </div>
       )}
 
-      {/* Modal Interactivo de Personalización de Combos POS */}
-      {comboModalData && (
-        <ModalPersonalizarCombo
-          producto={comboModalData.producto}
-          totalArepas={comboModalData.totalArepas}
-          extras={extras}
-          productos={productos}
-          onConfirmar={handleConfirmarComboPos}
-          onCerrar={() => setComboModalData(null)}
-        />
-      )}
+      {/* Modal Interactivo de Personalización de Combos POS (Deshabilitado) */}
 
       {/* Modal Interactivo de Selección de Cocción para Arepas en POS */}
       {modalCoccionArepa && (

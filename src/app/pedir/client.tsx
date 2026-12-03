@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/theme-toggle";
 import { Categoria, Producto, ExtraModificador, ZonaDelivery } from "@/types/database";
 import { crearPedidoWebPublico, ItemPedidoWeb } from "./actions";
 import { getComboArepasCount, getProductImage, esArepaIndividual } from "@/lib/combo-helper";
-import ModalPersonalizarCombo from "@/components/modal-personalizar-combo";
+// import ModalPersonalizarCombo from "@/components/modal-personalizar-combo";
 import ModalCoccionArepa from "@/components/modal-coccion-arepa";
 import SplashScreen from "@/components/splash-screen";
 import ModalSeleccionarZonaDelivery from "@/components/modal-seleccionar-zona-delivery";
@@ -2314,17 +2314,7 @@ export default function MenuClienteView({
         </svg>
       </a>
 
-      {/* Modal Interactivo de Personalización de Combos */}
-      {comboModalData && (
-        <ModalPersonalizarCombo
-          producto={comboModalData.producto}
-          totalArepas={comboModalData.totalArepas}
-          extras={extras}
-          productos={productos}
-          onConfirmar={handleConfirmarCombo}
-          onCerrar={() => setComboModalData(null)}
-        />
-      )}
+      {/* Modal Interactivo de Personalización de Combos (Deshabilitado) */}
 
       {/* Modal Interactivo de Elección de Cocción para Arepas Individuales */}
       {modalCoccionArepa && (
