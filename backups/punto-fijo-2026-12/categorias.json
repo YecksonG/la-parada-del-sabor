@@ -1,0 +1,26 @@
+[
+  {
+    "id": "05c7b9bf-60d4-408c-af73-68d3525df268",
+    "nombre": "Combos",
+    "icono": "🍱",
+    "orden": 1,
+    "activo": true,
+    "creado_el": "2026-08-27T23:42:25.825582+00:00"
+  },
+  {
+    "id": "e3a10495-3db0-442c-8111-c8b3760e0cf8",
+    "nombre": "Arepas Individuales",
+    "icono": "🫓",
+    "orden": 2,
+    "activo": true,
+    "creado_el": "2026-08-21T20:47:23.332537+00:00"
+  },
+  {
+    "id": "0f58df05-a63a-44bf-94fd-ddf70abe004a",
+    "nombre": "Bebidas",
+    "icono": "🥤",
+    "orden": 3,
+    "activo": true,
+    "creado_el": "2026-08-21T20:47:23.332537+00:00"
+  }
+]

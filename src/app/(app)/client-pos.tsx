@@ -307,7 +307,7 @@ export default function PosClient({
     });
   };
 
-  const handleConfirmarComboPos = ({ notasItem, extrasIds }: import("@/components/modal-personalizar-combo").ComboConfirmResult) => {
+  const handleConfirmarComboPos = ({ notasItem, extrasIds }: { notasItem: string; extrasIds: string[] }) => {
     if (!comboModalData) return;
     const producto = comboModalData.producto;
     // Convertir UUIDs de extras a CartItemExtra (forma requerida por pos-actions)

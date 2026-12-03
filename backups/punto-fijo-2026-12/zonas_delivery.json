@@ -1,0 +1,92 @@
+[
+  {
+    "id": "22b46a9b-00d5-4353-8011-ded6bcbb8c79",
+    "nombre": "Nivel 1",
+    "descripcion": "Punta Cardón, Bicentenario, Puerta Maraven, España",
+    "precio_usd": 1.5,
+    "tiempo_estimado_min": 20,
+    "orden": 1,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "baee1d5a-9df9-463a-958c-f7c147039d65",
+    "nombre": "Nivel 2",
+    "descripcion": "Maraquiva, Maracardón, Maraven, Zarabón, Pedro Manuel Arcaya",
+    "precio_usd": 2,
+    "tiempo_estimado_min": 25,
+    "orden": 2,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "11827356-1052-4468-a638-6b0401e3ba69",
+    "nombre": "Nivel 3",
+    "descripcion": "Mercedes, Margaritas, Centro, Santa Irene, Caciques",
+    "precio_usd": 2.5,
+    "tiempo_estimado_min": 30,
+    "orden": 3,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "cee66983-8969-45af-9fd0-b55da386b4f5",
+    "nombre": "Nivel 4",
+    "descripcion": "Adjuntas, Carirubana, El Cardón",
+    "precio_usd": 3,
+    "tiempo_estimado_min": 35,
+    "orden": 4,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "015b3b4c-8b39-4c0b-9252-3791482294b2",
+    "nombre": "Nivel 5",
+    "descripcion": "Cujicana, Ciudad Federación, Bella Vista, Santa Fe",
+    "precio_usd": 3.5,
+    "tiempo_estimado_min": 40,
+    "orden": 5,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "fd43257b-c418-46c5-8884-76c826bf8089",
+    "nombre": "Nivel 6",
+    "descripcion": "Antiguo Aeropuerto",
+    "precio_usd": 4,
+    "tiempo_estimado_min": 45,
+    "orden": 6,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "8086ebb2-96dc-4eb3-93be-0f12a6bbb736",
+    "nombre": "Nivel 7",
+    "descripcion": "Sector Universitario, Maria Auxiliadora",
+    "precio_usd": 4.5,
+    "tiempo_estimado_min": 50,
+    "orden": 7,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "b70bae2b-49b8-4c12-b924-3261f833b4bc",
+    "nombre": "Nivel 8",
+    "descripcion": "Creolandia",
+    "precio_usd": 5,
+    "tiempo_estimado_min": 55,
+    "orden": 8,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  },
+  {
+    "id": "859c7f09-7ea2-4245-987c-f9cc9e0a5f55",
+    "nombre": "Nivel 9",
+    "descripcion": "Judibana",
+    "precio_usd": 6,
+    "tiempo_estimado_min": 60,
+    "orden": 9,
+    "activo": true,
+    "creado_el": "2026-08-31T20:58:36.869709+00:00"
+  }
+]

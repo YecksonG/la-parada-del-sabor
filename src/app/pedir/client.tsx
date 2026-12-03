@@ -718,7 +718,7 @@ export default function MenuClienteView({
     setModalCoccionArepa(null);
   };
 
-  const handleConfirmarCombo = ({ notasItem, extrasIds }: import("@/components/modal-personalizar-combo").ComboConfirmResult) => {
+  const handleConfirmarCombo = ({ notasItem, extrasIds }: { notasItem: string; extrasIds: string[] }) => {
     if (!comboModalData) return;
     const prod = comboModalData.producto;
     // Resolver ExtraModificador completos para el carrito

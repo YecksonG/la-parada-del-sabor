@@ -1,0 +1,134 @@
+[
+  {
+    "id": "a0000002-0000-0000-0000-000000000002",
+    "nombre": "Hortalizas El Páramo C.A.",
+    "telefono": "04127018104",
+    "contacto": "Caja Ventas Crédito",
+    "direccion": "Calle Girardot, Edif.\n  Cardón, Piso B Local 2 URE Santa Irene, Punto Fijo",
+    "rif": "J-412555464",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-09-03T17:46:31.394352+00:00"
+  },
+  {
+    "id": "a1a6bb6d-e5db-4238-8c8c-c801af82befa",
+    "nombre": "La Pradera",
+    "telefono": "0269-0000000",
+    "contacto": "Consumibles / Víveres",
+    "direccion": "Av. Ollarvides entre Calle Ceuta y Esqueque, CC Santorini Nivel 1, Puerta Maraven",
+    "rif": "J-502717960",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-08-27T19:13:03.071555+00:00"
+  },
+  {
+    "id": "a0000005-0000-0000-0000-000000000005",
+    "nombre": "Comercializadora de Hortalizas La 04",
+    "telefono": null,
+    "contacto": "Caja 2 Contado",
+    "direccion": "Av.\n  Ollarvides con C/Maraca C.C. Veracruz Local 04, Punto Fijo",
+    "rif": "J-299492728",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-09-03T17:46:31.394352+00:00"
+  },
+  {
+    "id": "e14d81d1-0fb3-4ec2-8d54-53d8bc2a4af4",
+    "nombre": "CORPORACION HERMANOS MONCADA, C.A.",
+    "telefono": null,
+    "contacto": "Vendedor Tienda",
+    "direccion": "Av. Ollarvides esq. Maracas, Local S/N, Sector Puerta Maraven, Punto Fijo, Falcón",
+    "rif": "J-50091040-1",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-09-07T15:28:46.624278+00:00"
+  },
+  {
+    "id": "158d5f7b-9ead-48b0-aad9-67fedc80cd74",
+    "nombre": "Super 900 (CASA FARES, C.A.)",
+    "telefono": null,
+    "contacto": "MARIA BERMUDEZ",
+    "direccion": "AV BOLIVAR CON ESQUINA CALLE CALLE GARCES EDIF MALAK PISO 1 LOCAL 05 SECTOR CENTRO PUNTO FIJO FALCON ZONA POSTAL 4102",
+    "rif": "J-307130784",
+    "notas": "{\"insumos_ids\":[\"0593ba95-3f7e-4dfb-8d17-7b0a2885ae57\",\"605f1d78-a2db-45eb-945e-05472ce5f8b8\",\"0181ea17-94b2-443a-b0ea-208c9eab5c1c\",\"b0000008-0000-0000-0000-000000000008\",\"26132f31-c6ac-492c-9867-934494d81f34\"],\"notas_texto\":\"\"}",
+    "activo": true,
+    "creado_el": "2026-09-12T19:25:50.468233+00:00"
+  },
+  {
+    "id": "a0000003-0000-0000-0000-000000000003",
+    "nombre": "Multitienda Kariosca, C.A.",
+    "telefono": null,
+    "contacto": "Master Desktop",
+    "direccion": "Calle Ollarvides,\n  Edif. Fernandez Piso 3 Local 03, Puerta Maraven, Punto Fijo",
+    "rif": "J-309848909",
+    "notas": "{\"insumos_ids\":[\"b0000036-0000-0000-0000-000000000036\"],\"notas_texto\":\"\"}",
+    "activo": true,
+    "creado_el": "2026-09-03T17:46:31.394352+00:00"
+  },
+  {
+    "id": "fe01da68-e74c-452a-867a-3f27d8538833",
+    "nombre": "COMERCIO CICLO CHINA, C.A.",
+    "telefono": null,
+    "contacto": null,
+    "direccion": "AV. OLLARVIDES ESQ/C. DABAJURO LOCAL S/N SECTOR PUERTA MARAVEN, PTA. CARDON, EDO FALCON",
+    "rif": "J-317330579",
+    "notas": "{\"insumos_ids\":[\"b0000036-0000-0000-0000-000000000036\"],\"notas_texto\":\"\"}",
+    "activo": true,
+    "creado_el": "2026-09-10T22:02:43.972824+00:00"
+  },
+  {
+    "id": "a0000004-0000-0000-0000-000000000004",
+    "nombre": "Todo en Desechables C.A.",
+    "telefono": null,
+    "contacto": "Ventas Mostrador",
+    "direccion": "Punto Fijo, Falcón",
+    "rif": "J-300000000",
+    "notas": "{\"insumos_ids\":[\"ffaec234-5cac-4fd1-82f4-8aa274f83544\",\"a610f112-6228-40f2-a7cd-7d280e457cfb\",\"b0000038-0000-0000-0000-000000000038\",\"b0000037-0000-0000-0000-000000000037\"],\"notas_texto\":\"\"}",
+    "activo": true,
+    "creado_el": "2026-09-03T17:46:31.394352+00:00"
+  },
+  {
+    "id": "ad162170-ffa5-434b-bb64-61326a439d88",
+    "nombre": "Distribuidora Sánchez Manzanares, c.a",
+    "telefono": "(0414)693-73-66 (0412)766-17-61 (0424)624-61-71",
+    "contacto": null,
+    "direccion": "Calle tocuyo Qta. Gabrialex S/N Urb. Manaure punta cardon - estado Falcón",
+    "rif": "S/R",
+    "notas": "{\"insumos_ids\":[\"c45fc9f5-7e93-41bd-b423-ba4a4ae25488\"],\"notas_texto\":\"\"}",
+    "activo": true,
+    "creado_el": "2026-09-30T20:10:48.543513+00:00"
+  },
+  {
+    "id": "a0000001-0000-0000-0000-000000000001",
+    "nombre": "Super 900 (Inversiones El Sol de Falcón, C.A.)",
+    "telefono": "04126608761",
+    "contacto": "Aury Diaz / Hadly\n  Escobar",
+    "direccion": "AV CORO CON AV DONA EMILIA LOCAL NRO 01 SECTOR DONA EMILIA PUNTO FIJO FALCON",
+    "rif": "J-504442402",
+    "notas": "{\"insumos_ids\": [\"b0000002-0000-0000-0000-000000000002\", \"b0000008-0000-0000-0000-000000000008\", \"b0000009-0000-0000-0000-000000000009\", \"b0000010-0000-0000-0000-000000000010\", \"b0000011-0000-0000-0000-000000000011\", \"b0000012-0000-0000-0000-000000000012\", \"b0000013-0000-0000-0000-000000000013\", \"b0000014-0000-0000-0000-000000000014\", \"b0000015-0000-0000-0000-000000000015\", \"b0000035-0000-0000-0000-000000000035\", \"b0000016-0000-0000-0000-000000000016\", \"b0000017-0000-0000-0000-000000000017\", \"b0000018-0000-0000-0000-000000000018\", \"aa277304-1880-44fa-aa58-ed60b3da65c6\", \"d03a5eea-e299-4233-bd9c-4f198cf92220\", \"d69bb2cf-c5ab-4931-be98-47e1bbaf58d3\", \"7be2a04e-c449-42bd-8c47-abef63129f2a\", \"310261a8-ab57-424c-8d54-5e5183ae3c2f\", \"26132f31-c6ac-492c-9867-934494d81f34\", \"a3f35450-5a3f-4575-bd44-e702a2de9c20\", \"a6bfada3-7454-486a-a50b-4f48b4b865ca\", \"b0000025-0000-0000-0000-000000000025\", \"b0000003-0000-0000-0000-000000000003\", \"b0000006-0000-0000-0000-000000000006\", \"b0000007-0000-0000-0000-000000000007\", \"b0000044-0000-0000-0000-000000000044\", \"b0000041-0000-0000-0000-000000000041\", \"b0000004-0000-0000-0000-000000000004\", \"b0000005-0000-0000-0000-000000000005\", \"b0000001-0000-0000-0000-000000000001\", \"b0000033-0000-0000-0000-000000000033\", \"b0000022-0000-0000-0000-000000000022\", \"b0000021-0000-0000-0000-000000000021\", \"b0000024-0000-0000-0000-000000000024\", \"b0000027-0000-0000-0000-000000000027\", \"b0000032-0000-0000-0000-000000000032\", \"b0000028-0000-0000-0000-000000000028\", \"b0000034-0000-0000-0000-000000000034\", \"b0000026-0000-0000-0000-000000000026\", \"b0000029-0000-0000-0000-000000000029\", \"b0000023-0000-0000-0000-000000000023\", \"b0000030-0000-0000-0000-000000000030\", \"52a46576-6b8d-4158-a57f-90d6606cd5e4\", \"0181ea17-94b2-443a-b0ea-208c9eab5c1c\"], \"notas_texto\": \"\"}",
+    "activo": true,
+    "creado_el": "2026-09-03T17:46:31.394352+00:00"
+  },
+  {
+    "id": "4d70a125-f97f-4aee-9020-7403b3afb6d0",
+    "nombre": "SUPER MARKET PANADERIA LA PASTORA, C.A.",
+    "telefono": null,
+    "contacto": "01",
+    "direccion": "AV OLLARVIDES EDIF. LA PASTORA PISO P/B LOCAL S/N SECTOR PUERTA MARAVEN PTA CARDON EDO FALCON",
+    "rif": "J-070049162",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-10-15T22:34:58.920468+00:00"
+  },
+  {
+    "id": "3b6cdf10-c7cc-4003-abfa-c39c387c8688",
+    "nombre": "IMPORTADORA ILUMIFER, C.A",
+    "telefono": "(0269)-244.17.49",
+    "contacto": null,
+    "direccion": "AV. OLLARVIDES E/ESCUQUE Y CEUDA LOCAL Nro. S/N SECTOR PUERTA MARAVEN PUNTA CARDON - EDO. FALCON",
+    "rif": "J-401317383",
+    "notas": null,
+    "activo": true,
+    "creado_el": "2026-10-15T22:57:54.349417+00:00"
+  }
+]
