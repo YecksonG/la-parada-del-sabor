@@ -65,7 +65,7 @@ export default async function PosPage() {
   const categorias = [
     { id: "cat-tradicionales", nombre: "Tradicionales (€5)", icono: "🫓", orden: 1, activo: true, creado_el: new Date().toISOString() },
     { id: "cat-especiales", nombre: "Nuestras Especiales (€6)", icono: "👑", orden: 2, activo: true, creado_el: new Date().toISOString() },
-    { id: "cat-semana", nombre: "Especial de la Semana", icono: "✨", orden: 3, activo: true, creado_el: new Date().toISOString() },
+    // { id: "cat-semana", nombre: "Especial de la Semana", icono: "✨", orden: 3, activo: true, creado_el: new Date().toISOString() },
     { id: "cat-bebidas", nombre: "Bebidas Bien Frías", icono: "🥤", orden: 4, activo: true, creado_el: new Date().toISOString() },
   ];
 
@@ -79,7 +79,7 @@ export default async function PosPage() {
     { id: findId("jamón") || "prod-sencilla", nombre: "Arepa Sencilla", descripcion: "Jamón de pavo, queso amarillo y mantequilla.", precio_usd: 5.0, categoria_id: "cat-tradicionales", icono: "🥓", activo: true, creado_el: new Date().toISOString() },
     { id: findId("especial de carne") || "prod-esp-carne", nombre: "La Especial de la Casa (Carne)", descripcion: "Carne esmechada, vegetales, jamón, queso y salsas.", precio_usd: 6.0, categoria_id: "cat-especiales", icono: "👑", activo: true, creado_el: new Date().toISOString() },
     { id: findId("especial de pollo") || "prod-esp-pollo", nombre: "La Especial de la Casa (Pollo)", descripcion: "Pollo esmechado, vegetales, jamón, queso y salsas.", precio_usd: 6.0, categoria_id: "cat-especiales", icono: "👑", activo: true, creado_el: new Date().toISOString() },
-    { id: "prod-semana", nombre: "Especial de la Semana", descripcion: "Relleno especial rotativo de temporada.", precio_usd: 6.0, categoria_id: "cat-semana", icono: "✨", activo: true, creado_el: new Date().toISOString() },
+    // { id: "prod-semana", nombre: "Especial de la Semana", descripcion: "Relleno especial rotativo de temporada.", precio_usd: 6.0, categoria_id: "cat-semana", icono: "✨", activo: true, creado_el: new Date().toISOString() },
     { id: findId("mora") || "prod-mora", nombre: "Jugo Natural de Mora", descripcion: "Frescura pura de fruta natural.", precio_usd: 2.5, categoria_id: "cat-bebidas", icono: "🍇", activo: true, creado_el: new Date().toISOString() },
     { id: findId("vaso") || "prod-vaso-refresco", nombre: "Vaso de Refresco", descripcion: "Vaso de refresco bien frío con hielo.", precio_usd: 0.5, categoria_id: "cat-bebidas", icono: "🥤", activo: true, creado_el: new Date().toISOString() },
     { id: findId("pepsi 1 litro") || "prod-refresco-1l", nombre: "Refresco 1 Litro", descripcion: "Refresco bien frío de 1 Litro.", precio_usd: 1.5, categoria_id: "cat-bebidas", icono: "🥤", activo: true, creado_el: new Date().toISOString() },

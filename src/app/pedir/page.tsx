@@ -60,7 +60,7 @@ export default async function PedirPage() {
     creado_el: new Date().toISOString(),
   };
 
-  const categorias = [catTradicionales, catEspeciales, catSemana, catBebidas];
+  const categorias = [catTradicionales, catEspeciales, /* catSemana, */ catBebidas];
 
   // Mapeo seguro con productos existentes en Supabase para preservar UUIDs de comanda
   const rawProds = prodRes.data || [];
@@ -131,7 +131,8 @@ export default async function PedirPage() {
       creado_el: new Date().toISOString(),
     },
 
-    // --- ESPECIAL DE LA SEMANA (6.00 €) ---
+    // --- ESPECIAL DE LA SEMANA (6.00 €) --- [Deshabilitado temporalmente]
+    /*
     {
       id: "prod-semana",
       nombre: "Especial de la Semana",
@@ -142,6 +143,7 @@ export default async function PedirPage() {
       activo: true,
       creado_el: new Date().toISOString(),
     },
+    */
 
     // --- BEBIDAS BIEN FRÍAS ---
     {
