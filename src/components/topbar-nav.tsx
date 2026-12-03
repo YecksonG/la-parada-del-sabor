@@ -240,7 +240,6 @@ export default function TopbarNav({ nombre, bcvTasa }: TopbarNavProps) {
     { href: "/ventas", label: "Comandas", icon: <IconClipboard /> },
     { href: "/cocina", label: "Cocina KDS", icon: <IconPlancha /> },
     { href: "/caja", label: "Caja", icon: <IconCash /> },
-    { href: "/tetas", label: "Tetas Cream", icon: <IconIceCream /> },
   ];
 
   // Categorías de Gestión Agrupadas
@@ -274,12 +273,6 @@ export default function TopbarNav({ nombre, bcvTasa }: TopbarNavProps) {
           label: "Despensa & Stock",
           icon: <IconBox />,
           desc: "Stock, inventario y alertas mínimas",
-        },
-        {
-          href: "/tetas",
-          label: "Tetas Cream",
-          icon: <IconIceCream />,
-          desc: "Freezer, sabores artesanales y despacho",
         },
       ],
     },
@@ -512,11 +505,11 @@ export default function TopbarNav({ nombre, bcvTasa }: TopbarNavProps) {
         </nav>
 
         <div className="topbar-right">
-          {/* Tasa BCV */}
+          {/* Tasa Activa del Sistema */}
           {bcvTasa && (
-            <Link href="/tasas" className="bcv-pill" title="Tasa oficial BCV (clic para ver tasas)">
+            <Link href="/tasas" className="bcv-pill" title="Tasa activa del sistema (clic para ver o cambiar tasas)">
               <span className="bcv-dot"></span>
-              <span className="bcv-label">BCV:</span>
+              <span className="bcv-label">Tasa:</span>
               <span className="bcv-value">{bcvTasa.toFixed(2)} Bs</span>
             </Link>
           )}
