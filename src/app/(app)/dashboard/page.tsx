@@ -49,10 +49,7 @@ export default async function DashboardPage() {
       .select("*")
       .eq("activo", true)
       .order("orden", { ascending: true }),
-    supabase
-      .from("tetas_ventas")
-      .select("*")
-      .order("fecha", { ascending: false }),
+    Promise.resolve({ data: [] as TetasVenta[], error: null }),
   ]);
 
   if (gastosRes.error) {

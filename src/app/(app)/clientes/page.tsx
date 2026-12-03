@@ -15,11 +15,7 @@ export default async function ClientesPage() {
       .select("*, items:ventas_items(*, producto:productos(*), extras:ventas_items_extras(*, extra:extras_modificadores(*)))")
       .not("cliente_id", "is", null)
       .order("fecha", { ascending: false }),
-    supabase
-      .from("tetas_ventas")
-      .select("*")
-      .not("cliente_id", "is", null)
-      .order("fecha", { ascending: false }),
+    Promise.resolve({ data: [], error: null }),
     supabase
       .from("tasas_cambio")
       .select("bcv_usd_bs, tasa_usd_bs")
