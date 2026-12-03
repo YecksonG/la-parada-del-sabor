@@ -8175,3 +8175,10 @@ a {
   border-radius: 999px;
   border: 1px solid rgba(230, 92, 0, 0.2);
 }
+
+/* Bordes más definidos únicamente dentro del modal de 3 pasos del pedido en modo oscuro */
+[data-theme="dark"] .pedir-checkout-modal,
+.dark .pedir-checkout-modal {
+  --border: #57534e;
+  --border-subtle: #44403c;
+}
