@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import MenuClienteView from "./client";
 import { Metadata } from "next";
 import { obtenerTasasDelDia } from "@/lib/tasas-api";
+import type { Categoria, Producto, ZonaDelivery } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -232,10 +233,10 @@ export default async function PedirPage() {
 
   return (
     <MenuClienteView
-      categorias={categorias as any}
-      productos={productos as any}
+      categorias={categorias as Categoria[]}
+      productos={productos as Producto[]}
       extras={extras}
-      zonasDelivery={zonasDelivery as any}
+      zonasDelivery={zonasDelivery as ZonaDelivery[]}
       tasaBcv={tasaBcv}
     />
   );
