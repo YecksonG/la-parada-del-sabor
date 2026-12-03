@@ -21,8 +21,8 @@ export default function ModalCoccionArepa({
 }: ModalCoccionArepaProps) {
   const [cantidad, setCantidad] = useState(1);
   const [notas, setNotas] = useState("");
-  const [mixtoFritas, setMixtoFritas] = useState(0);
-  const [mixtoAsadas, setMixtoAsadas] = useState(0);
+  const [modoMixto, setModoMixto] = useState(false);
+  const [mixtoFritas, setMixtoFritas] = useState(1);
   const modalCardRef = useRef<HTMLDivElement>(null);
   const imgUrl = getProductImage(producto);
   const precioUsd = Number(producto.precio_usd || 0);
@@ -70,12 +70,12 @@ export default function ModalCoccionArepa({
   };
 
   const handleConfirmarMixto = () => {
-    const total = mixtoFritas + mixtoAsadas;
-    if (total <= 0) return;
+    const asadas = Math.max(0, cantidad - mixtoFritas);
+    if (cantidad < 2) return;
     sounds.playKitchenBell();
-    const resumen = `Mixta: ${mixtoFritas} Frita(s), ${mixtoAsadas} Asada(s)`;
+    const resumen = `Mixta: ${mixtoFritas} Frita(s), ${asadas} Asada(s)`;
     const notaFinal = notas.trim() ? `${resumen} | ${notas.trim()}` : resumen;
-    onConfirmar(mixtoFritas >= mixtoAsadas ? "Frita" : "Asada", total, notaFinal);
+    onConfirmar(mixtoFritas >= asadas ? "Frita" : "Asada", cantidad, notaFinal);
   };
 
   const handleCambiarCantidad = (delta: number) => {
@@ -84,6 +84,11 @@ export default function ModalCoccionArepa({
     if (delta > 0) sounds.playPop();
     else sounds.playDelete();
     setCantidad(nueva);
+    if (nueva < 2) {
+      setModoMixto(false);
+    } else {
+      setMixtoFritas(Math.floor(nueva / 2));
+    }
   };
 
   return (
@@ -227,53 +232,80 @@ export default function ModalCoccionArepa({
               </div>
               <span className="coccion-card-badge">Seleccionar</span>
             </button>
+
+            {cantidad >= 2 && (
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setMixtoFritas(Math.floor(cantidad / 2));
+                  setModoMixto(!modoMixto);
+                }}
+                className="coccion-option-card"
+                style={{
+                  gridColumn: "1 / -1",
+                  borderColor: modoMixto ? "var(--primary, #f59e0b)" : "var(--border)",
+                  background: modoMixto ? "rgba(245, 158, 11, 0.08)" : "var(--surface)",
+                }}
+              >
+                <div className="coccion-card-icon-wrap">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary, #f59e0b)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                  </svg>
+                </div>
+                <div className="coccion-card-content">
+                  <span className="coccion-card-title">Mixtas (Fritas y Asadas)</span>
+                  <span className="coccion-card-desc">Reparte tus {cantidad} arepas entre fritas y asadas</span>
+                </div>
+                <span className="coccion-card-badge">{modoMixto ? "Ocultar" : "Combinar"}</span>
+              </button>
+            )}
           </div>
 
-          {/* Opción Rápida de Cocción Mixta (ej: 2 Fritas + 3 Asadas) */}
-          <div
-            style={{
-              marginTop: 14,
-              padding: "10px 12px",
-              borderRadius: 12,
-              border: "1px dashed var(--border)",
-              background: "var(--surface)",
-            }}
-          >
-            <div style={{ fontSize: 12, fontWeight: 800, color: "var(--text)", marginBottom: 8 }}>
-              ¿Pedir Mixtas? (ej: 2 Fritas + 3 Asadas)
-            </div>
-            <div style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#f59e0b" }}>Fritas:</span>
-                <button type="button" onClick={() => setMixtoFritas(Math.max(0, mixtoFritas - 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>-</button>
-                <span style={{ minWidth: 18, textAlign: "center", fontWeight: 800, fontSize: 13 }}>{mixtoFritas}</span>
-                <button type="button" onClick={() => setMixtoFritas(Math.min(25, mixtoFritas + 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>+</button>
-              </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontSize: 12, fontWeight: 700, color: "#e65c00" }}>Asadas:</span>
-                <button type="button" onClick={() => setMixtoAsadas(Math.max(0, mixtoAsadas - 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>-</button>
-                <span style={{ minWidth: 18, textAlign: "center", fontWeight: 800, fontSize: 13 }}>{mixtoAsadas}</span>
-                <button type="button" onClick={() => setMixtoAsadas(Math.min(25, mixtoAsadas + 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>+</button>
+          {cantidad >= 2 && modoMixto && (
+            <div
+              style={{
+                marginTop: 12,
+                padding: "12px 14px",
+                borderRadius: 12,
+                border: "1px solid var(--primary, #f59e0b)",
+                background: "var(--surface)",
+              }}
+            >
+              <div style={{ display: "flex", gap: 12, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span style={{ fontSize: 13, fontWeight: 800, color: "#f59e0b" }}>Fritas:</span>
+                  <button type="button" onClick={() => setMixtoFritas(Math.max(1, mixtoFritas - 1))} className="combo-qty-btn" style={{ width: 28, height: 28 }}>-</button>
+                  <span style={{ minWidth: 20, textAlign: "center", fontWeight: 900, fontSize: 14, color: "var(--text)" }}>{mixtoFritas}</span>
+                  <button type="button" onClick={() => setMixtoFritas(Math.min(cantidad - 1, mixtoFritas + 1))} className="combo-qty-btn" style={{ width: 28, height: 28 }}>+</button>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <span style={{ fontSize: 13, fontWeight: 800, color: "#e65c00" }}>Asadas:</span>
+                  <button type="button" onClick={() => setMixtoFritas(Math.min(cantidad - 1, mixtoFritas + 1))} className="combo-qty-btn" style={{ width: 28, height: 28 }}>-</button>
+                  <span style={{ minWidth: 20, textAlign: "center", fontWeight: 900, fontSize: 14, color: "var(--text)" }}>{cantidad - mixtoFritas}</span>
+                  <button type="button" onClick={() => setMixtoFritas(Math.max(1, mixtoFritas - 1))} className="combo-qty-btn" style={{ width: 28, height: 28 }}>+</button>
+                </div>
               </div>
               <button
                 type="button"
-                disabled={mixtoFritas + mixtoAsadas === 0}
                 onClick={handleConfirmarMixto}
                 style={{
-                  padding: "6px 12px",
-                  borderRadius: 8,
-                  fontSize: 12,
-                  fontWeight: 800,
+                  marginTop: 10,
+                  width: "100%",
+                  padding: "10px 14px",
+                  borderRadius: 10,
+                  fontSize: 13,
+                  fontWeight: 900,
                   border: "none",
-                  cursor: mixtoFritas + mixtoAsadas === 0 ? "not-allowed" : "pointer",
-                  background: mixtoFritas + mixtoAsadas === 0 ? "var(--border)" : "var(--primary, #f59e0b)",
+                  cursor: "pointer",
+                  background: "var(--primary, #f59e0b)",
                   color: "#111",
                 }}
               >
-                Agregar ({mixtoFritas + mixtoAsadas})
+                Confirmar Mixta ({mixtoFritas} Fritas, {cantidad - mixtoFritas} Asadas)
               </button>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Footer */}
