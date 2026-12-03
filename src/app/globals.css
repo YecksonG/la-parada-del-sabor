@@ -49,8 +49,8 @@
   --text: #fafaf9;
   --text-muted: #a8a29e;
   --text-muted-strong: #b0aaa4;
-  --border: #44403c;
-  --border-subtle: #57534e;
+  --border: rgba(245, 158, 11, 0.35);
+  --border-subtle: rgba(245, 158, 11, 0.22);
 
   --primary: #f59e0b;
   --primary-hover: #fbbf24;
