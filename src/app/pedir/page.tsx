@@ -90,22 +90,12 @@ export default async function PedirPage() {
       creado_el: new Date().toISOString(),
     },
     {
-      id: findId("reina") || findId("chorizo") || "prod-reina-pepiada",
+      id: findId("reina") || findId("chorizo") || "dfa9815f-2a47-435e-a0c8-79a823cf7aca",
       nombre: "Reina Pepiada",
       descripcion: "Nuestra estrella. Pollo suave deshilachado en una crema artesanal ultra fresca de aguacate y especias. ¡Purita cremosidad!",
       precio_usd: 5.0,
       categoria_id: "cat-tradicionales",
       icono: "🥑",
-      activo: true,
-      creado_el: new Date().toISOString(),
-    },
-    {
-      id: findId("jamón") || "prod-sencilla",
-      nombre: "Arepa Sencilla",
-      descripcion: "La combinación clásica que nunca falla: lonjas selectas de jamón de pavo, queso amarillo y mantequilla calientita.",
-      precio_usd: 5.0,
-      categoria_id: "cat-tradicionales",
-      icono: "🥓",
       activo: true,
       creado_el: new Date().toISOString(),
     },
@@ -148,7 +138,7 @@ export default async function PedirPage() {
 
     // --- BEBIDAS BIEN FRÍAS ---
     {
-      id: findId("mora") || "prod-mora",
+      id: findId("mora") || findId("vaso") || "b1000001-0000-0000-0000-000000000001",
       nombre: "Jugo Natural de Mora",
       descripcion: "Frescura pura (¡fruta natural seleccionada!). El acompañante perfecto para tu cena.",
       precio_usd: 2.5,

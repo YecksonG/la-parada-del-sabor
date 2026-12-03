@@ -172,7 +172,17 @@ export function esArepaIndividual(prod?: { nombre?: string | null; categoria?: {
   if (getComboArepasCount(prod) !== null) return false;
   const nom = prod.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const catNom = (prod.categoria?.nombre || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  return nom.includes("arepa") || catNom.includes("arepa");
+  return (
+    nom.includes("arepa") ||
+    nom.includes("reina") ||
+    nom.includes("pepiada") ||
+    nom.includes("especial de la casa") ||
+    nom.includes("pelua") ||
+    nom.includes("catira") ||
+    catNom.includes("arepa") ||
+    catNom.includes("tradicional") ||
+    catNom.includes("especial")
+  );
 }
 
 /**

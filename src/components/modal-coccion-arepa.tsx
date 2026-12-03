@@ -21,6 +21,8 @@ export default function ModalCoccionArepa({
 }: ModalCoccionArepaProps) {
   const [cantidad, setCantidad] = useState(1);
   const [notas, setNotas] = useState("");
+  const [mixtoFritas, setMixtoFritas] = useState(0);
+  const [mixtoAsadas, setMixtoAsadas] = useState(0);
   const modalCardRef = useRef<HTMLDivElement>(null);
   const imgUrl = getProductImage(producto);
   const precioUsd = Number(producto.precio_usd || 0);
@@ -65,6 +67,15 @@ export default function ModalCoccionArepa({
   const handleElegirCoccion = (coccion: "Frita" | "Asada") => {
     sounds.playKitchenBell();
     onConfirmar(coccion, cantidad, notas.trim());
+  };
+
+  const handleConfirmarMixto = () => {
+    const total = mixtoFritas + mixtoAsadas;
+    if (total <= 0) return;
+    sounds.playKitchenBell();
+    const resumen = `Mixta: ${mixtoFritas} Frita(s), ${mixtoAsadas} Asada(s)`;
+    const notaFinal = notas.trim() ? `${resumen} | ${notas.trim()}` : resumen;
+    onConfirmar(mixtoFritas >= mixtoAsadas ? "Frita" : "Asada", total, notaFinal);
   };
 
   const handleCambiarCantidad = (delta: number) => {
@@ -216,6 +227,52 @@ export default function ModalCoccionArepa({
               </div>
               <span className="coccion-card-badge">Seleccionar</span>
             </button>
+          </div>
+
+          {/* Opción Rápida de Cocción Mixta (ej: 2 Fritas + 3 Asadas) */}
+          <div
+            style={{
+              marginTop: 14,
+              padding: "10px 12px",
+              borderRadius: 12,
+              border: "1px dashed var(--border)",
+              background: "var(--surface)",
+            }}
+          >
+            <div style={{ fontSize: 12, fontWeight: 800, color: "var(--text)", marginBottom: 8 }}>
+              ¿Pedir Mixtas? (ej: 2 Fritas + 3 Asadas)
+            </div>
+            <div style={{ display: "flex", gap: 10, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "#f59e0b" }}>Fritas:</span>
+                <button type="button" onClick={() => setMixtoFritas(Math.max(0, mixtoFritas - 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>-</button>
+                <span style={{ minWidth: 18, textAlign: "center", fontWeight: 800, fontSize: 13 }}>{mixtoFritas}</span>
+                <button type="button" onClick={() => setMixtoFritas(Math.min(25, mixtoFritas + 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>+</button>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={{ fontSize: 12, fontWeight: 700, color: "#e65c00" }}>Asadas:</span>
+                <button type="button" onClick={() => setMixtoAsadas(Math.max(0, mixtoAsadas - 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>-</button>
+                <span style={{ minWidth: 18, textAlign: "center", fontWeight: 800, fontSize: 13 }}>{mixtoAsadas}</span>
+                <button type="button" onClick={() => setMixtoAsadas(Math.min(25, mixtoAsadas + 1))} className="combo-qty-btn" style={{ width: 26, height: 26 }}>+</button>
+              </div>
+              <button
+                type="button"
+                disabled={mixtoFritas + mixtoAsadas === 0}
+                onClick={handleConfirmarMixto}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: 8,
+                  fontSize: 12,
+                  fontWeight: 800,
+                  border: "none",
+                  cursor: mixtoFritas + mixtoAsadas === 0 ? "not-allowed" : "pointer",
+                  background: mixtoFritas + mixtoAsadas === 0 ? "var(--border)" : "var(--primary, #f59e0b)",
+                  color: "#111",
+                }}
+              >
+                Agregar ({mixtoFritas + mixtoAsadas})
+              </button>
+            </div>
           </div>
         </div>
 
