@@ -102,6 +102,12 @@ export default function ModalCoccionArepa({
       <div
         ref={modalCardRef}
         className="combo-modal-card modal-coccion-card"
+        style={{
+          maxHeight: "90vh",
+          overflowY: "auto",
+          WebkitOverflowScrolling: "touch",
+          overscrollBehavior: "contain",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
