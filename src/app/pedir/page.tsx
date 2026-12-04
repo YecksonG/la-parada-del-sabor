@@ -181,10 +181,13 @@ export default async function PedirPage() {
 
   const extras = extRes.data || [];
 
-  // Zonas de Delivery de San Diego / Carabobo (etiquetas cortas, detalle en descripción)
+  // Zonas de Delivery de San Diego / Carabobo (etiquetas cortas, detalle en descripción, preservando UUIDs de Supabase)
+  const rawZonas = zonasRes.data || [];
+  const findZonaId = (orden: number) => rawZonas.find((z) => z.orden === orden)?.id || rawZonas[orden - 1]?.id;
+
   const zonasDelivery = [
     {
-      id: "zona-sandiego",
+      id: findZonaId(1) || "zona-sandiego",
       nombre: "San Diego Norte",
       descripcion: "La Cumaca, Pueblo de San Diego, Tulipanes, La Esmeralda, El Remanso, Valle Verde",
       precio_usd: 0.0,
@@ -193,7 +196,7 @@ export default async function PedirPage() {
       activo: true,
     },
     {
-      id: "zona-sandiego-sur",
+      id: findZonaId(2) || "zona-sandiego-sur",
       nombre: "San Diego Centro / Sur",
       descripcion: "El Morro I y II, Los Jarales, C.C. Fin de Siglo, Metro Plaza, Monteserino, Lomas de la Hacienda",
       precio_usd: 1.5,
@@ -202,7 +205,7 @@ export default async function PedirPage() {
       activo: true,
     },
     {
-      id: "zona-valencia-norte",
+      id: findZonaId(3) || "zona-valencia-norte",
       nombre: "Valencia Norte",
       descripcion: "Prebo, La Viña, El Viñedo, Trigal, Trigaleña, Las Chimeneas, Guaparo",
       precio_usd: 3.0,
@@ -211,7 +214,7 @@ export default async function PedirPage() {
       activo: true,
     },
     {
-      id: "zona-naguanagua",
+      id: findZonaId(4) || "zona-naguanagua",
       nombre: "Naguanagua",
       descripcion: "Mañongo, La Granja, Tazajal, Palma Real, Casco Central de Naguanagua",
       precio_usd: 3.5,
@@ -220,7 +223,7 @@ export default async function PedirPage() {
       activo: true,
     },
     {
-      id: "zona-valencia-centro-sur",
+      id: findZonaId(5) || "zona-valencia-centro-sur",
       nombre: "Valencia Centro / Sur",
       descripcion: "La Isabelica, Zona Industrial, Av. Bolívar, Santa Rosa, Michelena, San Blas, Los Caobos",
       precio_usd: 4.0,
@@ -229,7 +232,7 @@ export default async function PedirPage() {
       activo: true,
     },
     {
-      id: "zona-guacara",
+      id: findZonaId(6) || "zona-guacara",
       nombre: "Guacara / Los Guayos",
       descripcion: "Casco de Guacara, Ciudad Alianza, Loma Linda, Paraparal, Los Guayos",
       precio_usd: 4.5,
