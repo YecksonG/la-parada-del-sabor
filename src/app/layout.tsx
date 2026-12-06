@@ -2,8 +2,31 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://laparadadelsabor.com"),
   title: "La Parada del Sabor | POS & Arepas Gourmet",
   description: "Sistema gastronómico de comandas, punto de venta y control de recetas en gramos",
+  openGraph: {
+    type: "website",
+    locale: "es_VE",
+    url: "https://laparadadelsabor.com",
+    title: "La Parada del Sabor | Menú Digital & Arepas Gourmet",
+    description: "Arepas gourmet, pedidos directos sin app y cocina conectada en tiempo real.",
+    siteName: "La Parada del Sabor",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "La Parada del Sabor",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "La Parada del Sabor | Menú Digital & Arepas Gourmet",
+    description: "Arepas gourmet, pedidos directos sin app y cocina conectada en tiempo real.",
+    images: ["/og-image.png"],
+  },
 };
 
 export const viewport: Viewport = {
