@@ -1453,7 +1453,22 @@ export default function MenuClienteView({
                           <div key={item.tempId} className="pedir-cart-item-row">
                             <div className="pedir-cart-item-info">
                               <div className="pedir-cart-item-name-row">
-                                <span className="pedir-cart-item-icon">{item.producto.icono || "🫓"}</span>
+                                {item.producto.imagen_url ? (
+                                  <img
+                                    src={item.producto.imagen_url}
+                                    alt={item.producto.nombre}
+                                    style={{
+                                      width: 44,
+                                      height: 44,
+                                      borderRadius: 10,
+                                      objectFit: "cover",
+                                      border: "1px solid var(--border)",
+                                      flexShrink: 0,
+                                    }}
+                                  />
+                                ) : (
+                                  <span className="pedir-cart-item-icon">{item.producto.icono || "🫓"}</span>
+                                )}
                                 <span className="pedir-cart-item-name">{item.producto.nombre}</span>
                               </div>
                               {item.extras.length > 0 && (
