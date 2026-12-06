@@ -249,6 +249,44 @@ export default function MenuClienteView({
   const [gpsOk, setGpsOk] = useState(false);
   const [isLocalHost, setIsLocalHost] = useState(false);
 
+  // Memoria del cliente en localStorage para reducir fricción en recompras
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("laparada_cliente_v1");
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved.nombreCliente) setNombreCliente(saved.nombreCliente);
+      if (saved.codigoPais) setCodigoPais(saved.codigoPais);
+      if (saved.telefonoCliente) setTelefonoCliente(saved.telefonoCliente);
+      if (saved.tipoEntrega === "pickup" || saved.tipoEntrega === "delivery") {
+        setTipoEntrega(saved.tipoEntrega);
+      }
+      if (saved.zonaDeliveryId) setZonaDeliveryId(saved.zonaDeliveryId);
+      if (saved.direccionDelivery) setDireccionDelivery(saved.direccionDelivery);
+    } catch {
+      // Ignorar errores de almacenamiento o JSON inválido
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!nombreCliente && !telefonoCliente && !direccionDelivery) return;
+    try {
+      localStorage.setItem(
+        "laparada_cliente_v1",
+        JSON.stringify({
+          nombreCliente,
+          codigoPais,
+          telefonoCliente,
+          tipoEntrega,
+          zonaDeliveryId,
+          direccionDelivery,
+        })
+      );
+    } catch {
+      // Ignorar errores de cuota de almacenamiento
+    }
+  }, [nombreCliente, codigoPais, telefonoCliente, tipoEntrega, zonaDeliveryId, direccionDelivery]);
+
   const paisSeleccionado = useMemo(() => {
     return PAISES_TELEFONO.find((p) => p.codigo === codigoPais) || PAISES_TELEFONO[0];
   }, [codigoPais]);

@@ -5785,8 +5785,7 @@ a {
     padding: 14px 16px 18px 16px;
   }
 
-  .pedir-modal-custom,
-  .pedir-drawer-checkout {
+  .pedir-modal-custom {
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
     border-top-left-radius: 28px !important;
@@ -5797,6 +5796,17 @@ a {
     padding: 14px 18px !important;
     padding-bottom: calc(18px + env(safe-area-inset-bottom, 12px)) !important;
     animation: slideUpSheet 0.3s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  }
+
+  .pedir-drawer-checkout {
+    border-radius: 0 !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 12px)) !important;
+    animation: pageEnter 0.2s ease both !important;
   }
 
   .pedir-modal-limite-card {
