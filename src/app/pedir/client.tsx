@@ -248,6 +248,31 @@ export default function MenuClienteView({
   const [cargandoGps, setCargandoGps] = useState(false);
   const [gpsOk, setGpsOk] = useState(false);
   const [isLocalHost, setIsLocalHost] = useState(false);
+  const [isDemoMode, setIsDemoMode] = useState(false);
+  const [demoOrderReceipt, setDemoOrderReceipt] = useState<{
+    cliente: string;
+    telefono: string;
+    tipoEntrega: string;
+    direccion?: string;
+    metodoPago: string;
+    items: { nombre: string; cantidad: number; subtotalUsd: number; notas?: string }[];
+    totalUsd: number;
+    totalBs: number;
+  } | null>(null);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("demo") === "1") {
+        setIsDemoMode(true);
+        sessionStorage.setItem("laparada_demo_mode", "1");
+      } else if (sessionStorage.getItem("laparada_demo_mode") === "1") {
+        setIsDemoMode(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
 
   // Memoria del cliente en localStorage para reducir fricción en recompras
   useEffect(() => {
@@ -974,6 +999,31 @@ export default function MenuClienteView({
       return;
     }
 
+    if (isDemoMode) {
+      const demoItems = carrito.map((item) => {
+        const extrasUsd = item.extras.reduce((s, ex) => s + Number(ex.precio_extra_usd || 0), 0);
+        const unitUsd = Number(item.producto.precio_usd || 0) + extrasUsd;
+        return {
+          nombre: item.producto.nombre,
+          cantidad: item.cantidad,
+          subtotalUsd: Number((unitUsd * item.cantidad).toFixed(2)),
+          notas: item.notas_item || undefined,
+        };
+      });
+      setDemoOrderReceipt({
+        cliente: nombreLimpio,
+        telefono: telefonoCompleto,
+        tipoEntrega: tipoEntrega === "delivery" ? "Delivery" : "Retiro en local (Pickup)",
+        direccion: tipoEntrega === "delivery" ? direccionDelivery.trim() : undefined,
+        metodoPago,
+        items: demoItems,
+        totalUsd: Number(totalCarritoUsd.toFixed(2)),
+        totalBs: Number((totalCarritoUsd * tasaBcv).toFixed(2)),
+      });
+      setEnviando(false);
+      return;
+    }
+
     const res = await crearPedidoWebPublico({
       nombre_cliente: nombreLimpio,
       telefono: telefonoCompleto,
@@ -1176,6 +1226,25 @@ export default function MenuClienteView({
 
   return (
     <div className="pedir-page-layout">
+      {isDemoMode && (
+        <div
+          role="status"
+          style={{
+            position: "sticky",
+            top: 0,
+            zIndex: 60,
+            background: "linear-gradient(90deg, #0f172a, #1e293b)",
+            color: "#34d399",
+            borderBottom: "1px solid rgba(52, 211, 153, 0.35)",
+            padding: "8px 14px",
+            fontSize: "12px",
+            fontWeight: 600,
+            textAlign: "center",
+          }}
+        >
+          MODO DEMO (PORTFOLIO) — Los pedidos son simulados y no se envían a cocina ni a WhatsApp real.
+        </div>
+      )}
       <SplashScreen />
       {/* Header Público de La Parada del Sabor */}
       <header className="pedir-hero-header">
@@ -2423,7 +2492,8 @@ export default function MenuClienteView({
         </div>
       )}
 
-      {/* Botón flotante de contacto de WhatsApp para dudas */}
+      {/* Botón flotante de contacto de WhatsApp para dudas (oculto en modo demo) */}
+      {!isDemoMode && (
       <a
         href="https://wa.me/584122595386?text=¡Hola!%20Tengo%20una%20consulta%20sobre%20mi%20pedido%20en%20La%20Parada%20del%20Sabor"
         target="_blank"
@@ -2443,6 +2513,86 @@ export default function MenuClienteView({
           <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
         </svg>
       </a>
+      )}
+
+      {/* Modal de Pedido Simulado en Modo Demo */}
+      {demoOrderReceipt && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            background: "rgba(0, 0, 0, 0.78)",
+            backdropFilter: "blur(6px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+        >
+          <div
+            style={{
+              width: "100%",
+              maxWidth: "460px",
+              background: "#11161d",
+              color: "#f4f4f5",
+              border: "1px solid rgba(52, 211, 153, 0.4)",
+              borderRadius: "16px",
+              padding: "22px",
+              boxShadow: "0 20px 50px rgba(0,0,0,0.6)",
+            }}
+          >
+            <div style={{ display: "inline-block", fontSize: "11px", fontWeight: 700, color: "#34d399", background: "rgba(52,211,153,0.12)", padding: "4px 10px", borderRadius: "999px", marginBottom: "10px" }}>
+              SIMULACIÓN DE PEDIDO (MODO DEMO)
+            </div>
+            <h3 style={{ fontSize: "18px", fontWeight: 700, marginBottom: "6px" }}>
+              ¡Pedido procesado en modo prueba!
+            </h3>
+            <p style={{ fontSize: "13px", color: "#a1a1aa", marginBottom: "14px" }}>
+              En producción, este resumen genera el recibo digital en tiempo real y notifica al local por WhatsApp. Aquí quedó bloqueado de forma segura.
+            </p>
+            <div style={{ background: "#090d12", borderRadius: "10px", padding: "12px", fontSize: "13px", marginBottom: "16px", border: "1px solid rgba(255,255,255,0.08)" }}>
+              <div><strong>Cliente:</strong> {demoOrderReceipt.cliente} ({demoOrderReceipt.telefono})</div>
+              <div><strong>Entrega:</strong> {demoOrderReceipt.tipoEntrega}{demoOrderReceipt.direccion ? ` — ${demoOrderReceipt.direccion}` : ""}</div>
+              <div><strong>Pago:</strong> {demoOrderReceipt.metodoPago}</div>
+              <hr style={{ borderColor: "rgba(255,255,255,0.1)", margin: "8px 0" }} />
+              {demoOrderReceipt.items.map((it, i) => (
+                <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: "8px", marginBottom: "4px" }}>
+                  <span>{it.cantidad}x {it.nombre}</span>
+                  <span>${it.subtotalUsd.toFixed(2)}</span>
+                </div>
+              ))}
+              <hr style={{ borderColor: "rgba(255,255,255,0.1)", margin: "8px 0" }} />
+              <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, color: "#34d399" }}>
+                <span>Total Simulado</span>
+                <span>${demoOrderReceipt.totalUsd.toFixed(2)} (~Bs. {demoOrderReceipt.totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })})</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setDemoOrderReceipt(null);
+                setCarrito([]);
+                setPasoCheckout(1);
+              }}
+              style={{
+                width: "100%",
+                padding: "11px 16px",
+                borderRadius: "10px",
+                background: "#10b981",
+                color: "#052e16",
+                fontWeight: 700,
+                border: "none",
+                cursor: "pointer",
+              }}
+            >
+              Finalizar prueba y limpiar carrito
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Modal Interactivo de Personalización de Combos (Deshabilitado) */}
 
