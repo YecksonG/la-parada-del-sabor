@@ -1448,14 +1448,15 @@ export default function MenuClienteView({
                           (Number(item.producto.precio_usd || 0) +
                             item.extras.reduce((acc, e) => acc + Number(e.precio_extra_usd || 0), 0)) *
                           item.cantidad;
+                        const itemImgUrl = getProductImage(item.producto);
 
                         return (
                           <div key={item.tempId} className="pedir-cart-item-row">
                             <div className="pedir-cart-item-info">
                               <div className="pedir-cart-item-name-row">
-                                {item.producto.imagen_url ? (
+                                {itemImgUrl ? (
                                   <img
-                                    src={item.producto.imagen_url}
+                                    src={itemImgUrl}
                                     alt={item.producto.nombre}
                                     style={{
                                       width: 44,
