@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import { createClient } from "@/lib/supabase/client";
-import { obtenerEstadoRecibo } from "./actions";
+import { obtenerEstadoRecibo, reportarReferenciaPago } from "./actions";
 import { sounds } from "@/lib/sound-effects";
 import { parsearPagoMixtoDeNotas, METODOS_FRACCION_INFO } from "@/lib/pago-mixto";
 import { limpiarTagKdsCola } from "@/app/(app)/cocina/constants";
@@ -133,6 +133,39 @@ export default function ReciboClienteView({ venta: ventaInicial }: { venta: Reci
   const [refrescandoManual, setRefrescandoManual] = useState(false);
   const [copiadoLabel, setCopiadoLabel] = useState<string | null>(null);
   const [reciboUrl, setReciboUrl] = useState<string>(`https://la-parada-del-sabor.vercel.app/recibo/${ventaInicial.id}`);
+
+  const refExistente = useMemo(() => {
+    const match = (ventaActual.notas_comanda || "").match(/\[Ref\. Pago:\s*([^\]]+)\]/i);
+    return match ? match[1].trim() : "";
+  }, [ventaActual.notas_comanda]);
+
+  const [referenciaInput, setReferenciaInput] = useState<string>("");
+  const [guardandoRef, setGuardandoRef] = useState(false);
+  const [refError, setRefError] = useState<string>("");
+  const [refGuardada, setRefGuardada] = useState<string>("");
+
+  const handleGuardarReferencia = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRefError("");
+    setGuardandoRef(true);
+    try {
+      const res = await reportarReferenciaPago(ventaActual.id, referenciaInput);
+      if (!res.ok) {
+        setRefError(res.error || "No se pudo guardar la referencia.");
+        return;
+      }
+      setRefGuardada(res.referencia || referenciaInput.trim());
+      setReferenciaInput("");
+      setVentaActual((prev) => ({
+        ...prev,
+        notas_comanda: res.notas_comanda ?? prev.notas_comanda,
+      }));
+    } catch {
+      setRefError("Error de conexión al guardar la referencia.");
+    } finally {
+      setGuardandoRef(false);
+    }
+  };
 
   const ultimoEstadoRef = useRef(ventaInicial.estado);
   const lastSoundTimeRef = useRef<number>(0);
@@ -1051,12 +1084,83 @@ export default function ReciboClienteView({ venta: ventaInicial }: { venta: Reci
                         </span>
                       </div>
                       <h4 style={{ margin: "4px 0 2px 0", fontSize: 15, fontWeight: 900, color: "var(--text)" }}>
-                        📲 Envía tu Comprobante a Cocina
+                        📲 Reporta tu Pago o Envía el Comprobante
                       </h4>
                       <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)", fontWeight: 600, lineHeight: 1.4 }}>
-                        Toca el botón verde abajo para abrir WhatsApp con tu Comanda #{venta.numero_comanda.toString().padStart(4, "0")} ya vinculada para adjuntar tu comprobante de pago{requiereUbicacionWa ? " y compartir tu ubicación en tiempo real" : ""}:
+                        Ingresa los últimos dígitos de tu referencia para agilizar la confirmación en cocina, o envía tu capture por WhatsApp:
                       </p>
                     </div>
+
+                    <form
+                      onSubmit={handleGuardarReferencia}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 8,
+                        background: "var(--bg-card)",
+                        border: "1px solid var(--border)",
+                        borderRadius: 14,
+                        padding: 12,
+                      }}
+                    >
+                      {(refGuardada || refExistente) && (
+                        <div
+                          style={{
+                            fontSize: 12,
+                            fontWeight: 700,
+                            color: "#10b981",
+                            background: "rgba(16, 185, 129, 0.12)",
+                            border: "1px solid rgba(16, 185, 129, 0.3)",
+                            padding: "8px 10px",
+                            borderRadius: 10,
+                          }}
+                        >
+                          ✓ Referencia reportada: #{refGuardada || refExistente}
+                        </div>
+                      )}
+                      <div style={{ display: "flex", gap: 8 }}>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={20}
+                          value={referenciaInput}
+                          onChange={(e) => setReferenciaInput(e.target.value)}
+                          placeholder={refGuardada || refExistente ? "Actualizar referencia..." : "Últimos 4–6 dígitos de referencia"}
+                          style={{
+                            flex: 1,
+                            minWidth: 0,
+                            padding: "10px 12px",
+                            borderRadius: 10,
+                            border: "1px solid var(--border)",
+                            background: "var(--bg-main, var(--bg-card))",
+                            color: "var(--text)",
+                            fontSize: 13,
+                            fontWeight: 600,
+                          }}
+                        />
+                        <button
+                          type="submit"
+                          disabled={guardandoRef || referenciaInput.trim().length < 4}
+                          style={{
+                            padding: "10px 14px",
+                            borderRadius: 10,
+                            border: "none",
+                            background: "var(--primary, #f59e0b)",
+                            color: "#111827",
+                            fontWeight: 800,
+                            fontSize: 13,
+                            cursor: guardandoRef || referenciaInput.trim().length < 4 ? "not-allowed" : "pointer",
+                            opacity: guardandoRef || referenciaInput.trim().length < 4 ? 0.6 : 1,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {guardandoRef ? "Guardando..." : "Guardar Ref."}
+                        </button>
+                      </div>
+                      {refError && (
+                        <div style={{ fontSize: 12, color: "#ef4444", fontWeight: 600 }}>{refError}</div>
+                      )}
+                    </form>
 
                     <a
                       href={`https://wa.me/584122595386?text=${encodeURIComponent(
