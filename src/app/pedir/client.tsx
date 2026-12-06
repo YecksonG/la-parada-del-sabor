@@ -1971,7 +1971,7 @@ export default function MenuClienteView({
                                 WebkitOverflowScrolling: "touch",
                                 borderRadius: 12,
                                 border: "1.5px solid var(--primary, #f59e0b)",
-                                background: "var(--bg-elevated, #1c1917)",
+                                background: "var(--bg-card)",
                                 boxShadow: "0 12px 28px rgba(0,0,0,0.45)",
                               }}
                             >
