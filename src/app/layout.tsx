@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://laparadadelsabor.com"),
+  metadataBase: new URL("https://la-parada-del-sabor.vercel.app"),
   title: "La Parada del Sabor | POS & Arepas Gourmet",
   description: "Sistema gastronómico de comandas, punto de venta y control de recetas en gramos",
   openGraph: {
