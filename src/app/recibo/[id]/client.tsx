@@ -920,19 +920,19 @@ export default function ReciboClienteView({ venta: ventaInicial }: { venta: Reci
               </p>
             </div>
 
-              {/* 1. Datos de Pago Móvil BFC */}
+              {/* 1. Datos de Pago Móvil BDV */}
               {(venta.metodo_pago === "pago_movil" || venta.metodo_pago === "pago_movil_bs") && (
                 <div className="recibo-pm-card" style={{ margin: 0 }}>
                   <div className="recibo-pm-title">
                     <span>📱 Datos de Pago Móvil</span>
-                    <span className="badge-popular">BFC (0151)</span>
+                    <span className="badge-popular">BDV (0102)</span>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => {
                       if (typeof navigator !== "undefined" && navigator.clipboard) {
-                        navigator.clipboard.writeText("0151 04244325183 29524904");
+                        navigator.clipboard.writeText(`0102 04122595386 27230887 ${Number(venta.total_bs).toFixed(2)}`);
                         setCopiadoLabel("pm");
                         setTimeout(() => setCopiadoLabel(null), 2500);
                       }
@@ -944,9 +944,9 @@ export default function ReciboClienteView({ venta: ventaInicial }: { venta: Reci
                   </button>
 
                   <div className="recibo-pm-details">
-                    <div><span>Banco:</span> <strong>Banco Fondo Común (0151)</strong></div>
-                    <div><span>Cédula:</span> <strong>29.524.904</strong></div>
-                    <div><span>Teléfono:</span> <strong>0424-4325183</strong></div>
+                    <div><span>Banco:</span> <strong>Banco de Venezuela (0102)</strong></div>
+                    <div><span>Cédula:</span> <strong>27.230.887</strong></div>
+                    <div><span>Teléfono:</span> <strong>0412-2595386</strong></div>
                     <div><span>Monto a Transferir:</span> <strong style={{ color: "var(--primary)" }}>Bs. {Number(venta.total_bs).toFixed(2)}</strong></div>
                   </div>
                 </div>
