@@ -4,6 +4,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import {
   executeCrearGasto,
   executeRegistrarCompraMultiInsumo,
+  validateCompraPayload,
+  validateCrearGastoPayload,
   type ItemCompraPayload,
   type PayloadGasto,
   type RegistrarCompraMultiInsumoPayload,
@@ -90,7 +92,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let supabase;
+  let supabase: ReturnType<typeof createAdminClient>;
   try {
     supabase = createAdminClient();
   } catch (err: unknown) {
@@ -99,15 +101,19 @@ export async function POST(request: NextRequest) {
   }
 
   const payloadCopy: Record<string, unknown> = { ...body.payload };
+  if (Array.isArray(payloadCopy.items)) {
+    payloadCopy.items = payloadCopy.items.map((it) =>
+      it && typeof it === "object" ? { ...(it as Record<string, unknown>) } : it
+    );
+  }
 
-  // 1. Subir comprobante a Storage si viene imageBase64
-  let comprobanteUrl =
-    typeof payloadCopy.comprobante_url === "string" ? payloadCopy.comprobante_url : undefined;
-
+  // 0. Pre-validar entradas ANTES de subir archivos o insertar proveedores/insumos
+  let imageUploadSpec: { buffer: Buffer; mimeClean: string; filePath: string } | null = null;
   if (typeof body.imageBase64 === "string" && body.imageBase64.trim().length > 0) {
-    const rawMime = typeof body.mimeType === "string" ? body.mimeType : "image/jpeg";
+    const rawMime = typeof body.mimeType === "string" ? body.mimeType.trim() : "";
     const { base64, detectedMime } = stripBase64DataUrl(body.imageBase64, rawMime);
-    const mimeClean = (rawMime || detectedMime || "image/jpeg").toLowerCase().trim();
+    const mimeRaw = (rawMime || detectedMime || "image/jpeg").toLowerCase().trim();
+    const mimeClean = mimeRaw === "image/jpg" ? "image/jpeg" : mimeRaw;
 
     if (!(SUPPORTED_IMAGE_MIMES as readonly string[]).includes(mimeClean)) {
       return NextResponse.json(
@@ -126,12 +132,104 @@ export async function POST(request: NextRequest) {
 
     const ext = extensionFromMime(mimeClean);
     const rand = Math.random().toString(36).substring(2, 8);
-    const filePath = `facturas/remote_${Date.now()}_${rand}.${ext}`;
+    imageUploadSpec = {
+      buffer,
+      mimeClean,
+      filePath: `facturas/remote_${Date.now()}_${rand}.${ext}`,
+    };
+  }
 
+  if (body.create_proveedor && !payloadCopy.proveedor_id) {
+    const nombreProv = safeTrim(body.create_proveedor.nombre);
+    if (!nombreProv || nombreProv.length < 2) {
+      return NextResponse.json(
+        { ok: false, error: "El nombre del nuevo proveedor es obligatorio (mínimo 2 caracteres)." },
+        { status: 400 }
+      );
+    }
+  }
+
+  if (mode === "gasto_general") {
+    const preErr = validateCrearGastoPayload(payloadCopy as unknown as PayloadGasto);
+    if (preErr) {
+      return NextResponse.json({ ok: false, error: preErr }, { status: 400 });
+    }
+  } else {
+    const compraPre = payloadCopy as unknown as RegistrarCompraMultiInsumoPayload & {
+      items?: ConfirmItemInput[];
+    };
+    const preErr = validateCompraPayload(compraPre, { allowMissingInsumoId: true });
+    if (preErr) {
+      return NextResponse.json({ ok: false, error: preErr }, { status: 400 });
+    }
+
+    const plannedNames = new Set<string>();
+    if (Array.isArray(body.create_insumos)) {
+      for (const ci of body.create_insumos) {
+        const nombreIns = safeTrim(ci?.nombre);
+        if (!nombreIns) {
+          return NextResponse.json(
+            { ok: false, error: "Todo insumo nuevo en 'create_insumos' requiere nombre." },
+            { status: 400 }
+          );
+        }
+        plannedNames.add(nombreIns.toLowerCase());
+      }
+    }
+
+    if (Array.isArray(compraPre.items)) {
+      for (const item of compraPre.items) {
+        if (!item.insumo_id) {
+          const key = safeTrim(item.insumo_nombre).toLowerCase();
+          const hasPlanned = key ? plannedNames.has(key) : false;
+          if (!hasPlanned && !(item.crear_insumo === true && safeTrim(item.insumo_nombre))) {
+            return NextResponse.json(
+              {
+                ok: false,
+                error: `El ítem '${item.insumo_nombre || "sin nombre"}' no tiene insumo_id asignado ni confirmación explícita para crearse.`,
+              },
+              { status: 400 }
+            );
+          }
+        }
+      }
+    }
+  }
+
+  let uploadedFilePath: string | null = null;
+  let createdProveedorId: string | undefined;
+  const insumosCreados: Insumo[] = [];
+
+  async function rollbackSideEffects() {
+    if (insumosCreados.length > 0) {
+      const ids = insumosCreados.map((i) => i.id);
+      const { error: rbInsErr } = await supabase.from("insumos").delete().in("id", ids);
+      if (rbInsErr) console.error("Error revirtiendo insumos creados:", rbInsErr);
+    }
+    if (createdProveedorId) {
+      const { error: rbProvErr } = await supabase
+        .from("proveedores")
+        .delete()
+        .eq("id", createdProveedorId);
+      if (rbProvErr) console.error("Error revirtiendo proveedor creado:", rbProvErr);
+    }
+    if (uploadedFilePath) {
+      const { error: rbStorErr } = await supabase.storage
+        .from("comprobantes-gastos")
+        .remove([uploadedFilePath]);
+      if (rbStorErr) console.error("Error revirtiendo comprobante subido:", rbStorErr);
+    }
+  }
+
+  // 1. Subir comprobante a Storage si viene imageBase64
+  let comprobanteUrl =
+    typeof payloadCopy.comprobante_url === "string" ? payloadCopy.comprobante_url : undefined;
+
+  if (imageUploadSpec) {
     const { error: uploadError } = await supabase.storage
       .from("comprobantes-gastos")
-      .upload(filePath, buffer, {
-        contentType: mimeClean,
+      .upload(imageUploadSpec.filePath, imageUploadSpec.buffer, {
+        contentType: imageUploadSpec.mimeClean,
         cacheControl: "3600",
         upsert: false,
       });
@@ -144,9 +242,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    uploadedFilePath = imageUploadSpec.filePath;
+
     const { data: publicData } = supabase.storage
       .from("comprobantes-gastos")
-      .getPublicUrl(filePath);
+      .getPublicUrl(imageUploadSpec.filePath);
 
     if (publicData?.publicUrl) {
       comprobanteUrl = publicData.publicUrl;
@@ -155,15 +255,8 @@ export async function POST(request: NextRequest) {
   }
 
   // 2. Crear proveedor nuevo SOLO si fue explícitamente confirmado
-  let createdProveedorId: string | undefined;
   if (body.create_proveedor && !payloadCopy.proveedor_id) {
     const nombreProv = safeTrim(body.create_proveedor.nombre);
-    if (!nombreProv || nombreProv.length < 2) {
-      return NextResponse.json(
-        { ok: false, error: "El nombre del nuevo proveedor es obligatorio (mínimo 2 caracteres)." },
-        { status: 400 }
-      );
-    }
 
     const { data: nuevoProv, error: provError } = await supabase
       .from("proveedores")
@@ -179,6 +272,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (provError || !nuevoProv) {
+      await rollbackSideEffects();
       return NextResponse.json(
         { ok: false, error: `Error al crear proveedor: ${provError?.message || "desconocido"}` },
         { status: 500 }
@@ -198,6 +292,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (!res.ok) {
+      await rollbackSideEffects();
       return NextResponse.json({ ok: false, error: res.error }, { status: 400 });
     }
 
@@ -215,20 +310,12 @@ export async function POST(request: NextRequest) {
     items?: ConfirmItemInput[];
   };
 
-  const insumosCreados: Insumo[] = [];
   const createdByName = new Map<string, Insumo>();
 
   // 3a. Crear insumos explícitamente confirmados en body.create_insumos
   if (Array.isArray(body.create_insumos) && body.create_insumos.length > 0) {
     for (const ci of body.create_insumos) {
       const nombreIns = safeTrim(ci?.nombre);
-      if (!nombreIns) {
-        return NextResponse.json(
-          { ok: false, error: "Todo insumo nuevo en 'create_insumos' requiere nombre." },
-          { status: 400 }
-        );
-      }
-
       const uMedida = resolveUnidadMedida(ci.unidad_medida);
       const costoUnit =
         typeof ci.costo_unitario_usd === "number" &&
@@ -252,6 +339,7 @@ export async function POST(request: NextRequest) {
         .single();
 
       if (insErr || !insumoNuevo) {
+        await rollbackSideEffects();
         return NextResponse.json(
           { ok: false, error: `Error al crear insumo '${nombreIns}': ${insErr?.message || "desconocido"}` },
           { status: 500 }
@@ -296,6 +384,7 @@ export async function POST(request: NextRequest) {
             .single();
 
           if (insErr || !insumoNuevo) {
+            await rollbackSideEffects();
             return NextResponse.json(
               {
                 ok: false,
@@ -309,14 +398,6 @@ export async function POST(request: NextRequest) {
           insumosCreados.push(typed);
           createdByName.set(key, typed);
           item.insumo_id = typed.id;
-        } else {
-          return NextResponse.json(
-            {
-              ok: false,
-              error: `El ítem '${item.insumo_nombre || "sin nombre"}' no tiene insumo_id asignado ni confirmación explícita para crearse.`,
-            },
-            { status: 400 }
-          );
         }
       }
     }
@@ -324,6 +405,7 @@ export async function POST(request: NextRequest) {
 
   const res = await executeRegistrarCompraMultiInsumo(supabase, compraPayload, "remote-api");
   if (!res.ok) {
+    await rollbackSideEffects();
     return NextResponse.json({ ok: false, error: res.error }, { status: 400 });
   }
 

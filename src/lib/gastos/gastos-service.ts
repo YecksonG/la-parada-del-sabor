@@ -72,35 +72,41 @@ function safeRevalidatePath(path: string) {
   }
 }
 
-export async function executeCrearGasto(
-  supabase: SupabaseClient,
-  payload: PayloadGasto,
-  actorEmail: string = "remote-api"
-) {
+export function validateCrearGastoPayload(payload: PayloadGasto): string | null {
   if (!payload.descripcion?.trim()) {
-    return { ok: false as const, error: "Por favor indica la descripción del gasto." };
+    return "Por favor indica la descripción del gasto.";
   }
   if (
     typeof payload.monto_usd !== "number" ||
     !Number.isFinite(payload.monto_usd) ||
     payload.monto_usd <= 0
   ) {
-    return {
-      ok: false as const,
-      error: "El monto en dólares debe ser un número válido mayor a 0.",
-    };
+    return "El monto en dólares debe ser un número válido mayor a 0.";
   }
 
   if (!CATEGORIAS_VALIDAS.includes(payload.categoria)) {
-    return { ok: false as const, error: "Categoría de gasto no válida." };
+    return "Categoría de gasto no válida.";
   }
 
   if (payload.proveedor_id && !UUID_REGEX.test(payload.proveedor_id)) {
-    return { ok: false as const, error: "Identificador de proveedor no válido." };
+    return "Identificador de proveedor no válido.";
   }
 
   if (payload.cuenta_id && !UUID_REGEX.test(payload.cuenta_id)) {
-    return { ok: false as const, error: "Identificador de cuenta no válido." };
+    return "Identificador de cuenta no válido.";
+  }
+
+  return null;
+}
+
+export async function executeCrearGasto(
+  supabase: SupabaseClient,
+  payload: PayloadGasto,
+  actorEmail: string = "remote-api"
+) {
+  const validationError = validateCrearGastoPayload(payload);
+  if (validationError) {
+    return { ok: false as const, error: validationError };
   }
 
   let tasa = payload.tasa_bcv;
@@ -176,83 +182,85 @@ export async function executeCrearGasto(
   return { ok: true as const, gasto: data };
 }
 
-export async function executeRegistrarCompraMultiInsumo(
-  supabase: SupabaseClient,
+export function validateCompraPayload(
   payload: RegistrarCompraMultiInsumoPayload,
-  actorEmail: string = "remote-api"
-) {
+  options?: { allowMissingInsumoId?: boolean }
+): string | null {
   const tieneItems = payload.items && payload.items.length > 0;
   const tieneNoInv = payload.gastos_no_inventariables && payload.gastos_no_inventariables.length > 0;
 
   if (!tieneItems && !tieneNoInv) {
-    return {
-      ok: false as const,
-      error: "La compra debe tener al menos un insumo o ítem registrado.",
-    };
+    return "La compra debe tener al menos un insumo o ítem registrado.";
   }
 
   if (payload.proveedor_id && !UUID_REGEX.test(payload.proveedor_id)) {
-    return { ok: false as const, error: "Identificador de proveedor no válido." };
+    return "Identificador de proveedor no válido.";
   }
 
   if (payload.cuenta_id && !UUID_REGEX.test(payload.cuenta_id)) {
-    return { ok: false as const, error: "Identificador de cuenta no válido." };
+    return "Identificador de cuenta no válido.";
   }
 
   if (tieneItems) {
     for (const it of payload.items) {
-      if (!it.insumo_id || !UUID_REGEX.test(it.insumo_id)) {
-        return {
-          ok: false as const,
-          error: `Identificador de insumo no válido para "${it.insumo_nombre || "ítem"}".`,
-        };
+      if (!options?.allowMissingInsumoId || it.insumo_id) {
+        if (!it.insumo_id || !UUID_REGEX.test(it.insumo_id)) {
+          return `Identificador de insumo no válido para "${it.insumo_nombre || "ítem"}".`;
+        }
       }
       if (
         typeof it.cantidad_comprada !== "number" ||
         !Number.isFinite(it.cantidad_comprada) ||
         it.cantidad_comprada <= 0
       ) {
-        return {
-          ok: false as const,
-          error: `Cantidad comprada inválida para "${it.insumo_nombre || it.insumo_id}".`,
-        };
+        return `Cantidad comprada inválida para "${it.insumo_nombre || it.insumo_id}".`;
       }
       if (
         typeof it.factor_conversion !== "number" ||
         !Number.isFinite(it.factor_conversion) ||
         it.factor_conversion <= 0
       ) {
-        return {
-          ok: false as const,
-          error: `Factor de conversión inválido para "${it.insumo_nombre || it.insumo_id}".`,
-        };
+        return `Factor de conversión inválido para "${it.insumo_nombre || it.insumo_id}".`;
       }
       if (
         typeof it.total_usd !== "number" ||
         !Number.isFinite(it.total_usd) ||
         it.total_usd < 0
       ) {
-        return {
-          ok: false as const,
-          error: `Subtotal USD inválido para "${it.insumo_nombre || it.insumo_id}".`,
-        };
+        return `Subtotal USD inválido para "${it.insumo_nombre || it.insumo_id}".`;
       }
     }
   }
 
-  const ctaOrigen = payload.cuenta_origen || "efectivo_usd";
-  let fechaEfectiva = toFechaCaracasString(new Date());
   if (payload.fecha) {
     const fechaTrim = payload.fecha.trim();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaTrim) || isNaN(Date.parse(fechaTrim))) {
-      return { ok: false as const, error: "Formato de fecha inválido. Debe ser YYYY-MM-DD." };
+      return "Formato de fecha inválido. Debe ser YYYY-MM-DD.";
     }
     const hoyCaracas = toFechaCaracasString(new Date());
     if (fechaTrim > hoyCaracas) {
-      return { ok: false as const, error: "La fecha de entrada no puede ser posterior a hoy." };
+      return "La fecha de entrada no puede ser posterior a hoy.";
     }
-    fechaEfectiva = fechaTrim;
   }
+
+  return null;
+}
+
+export async function executeRegistrarCompraMultiInsumo(
+  supabase: SupabaseClient,
+  payload: RegistrarCompraMultiInsumoPayload,
+  actorEmail: string = "remote-api"
+) {
+  const validationError = validateCompraPayload(payload);
+  if (validationError) {
+    return { ok: false as const, error: validationError };
+  }
+
+  const tieneItems = payload.items && payload.items.length > 0;
+  const tieneNoInv = payload.gastos_no_inventariables && payload.gastos_no_inventariables.length > 0;
+
+  const ctaOrigen = payload.cuenta_origen || "efectivo_usd";
+  const fechaEfectiva = payload.fecha ? payload.fecha.trim() : toFechaCaracasString(new Date());
 
   const sumaItemsUsd = (payload.items || []).reduce(
     (acc, it) => acc + (Number(it.total_usd) || 0),
