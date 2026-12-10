@@ -14,6 +14,7 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/recibo") ||
     pathname.startsWith("/pedir") ||
     pathname.startsWith("/api/public") ||
+    pathname.startsWith("/api/remote") ||
     pathname.startsWith("/images") ||
     pathname.startsWith("/icon.png");
 
